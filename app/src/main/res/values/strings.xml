@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ClearNotes</string>
+
+    <!-- Notes list -->
+    <string name="search_notes">Search notes</string>
+    <string name="empty_notes">No notes yet.\nTap + to create one.</string>
+    <string name="empty_search">No notes match your search.</string>
+    <string name="untitled">Untitled</string>
+    <string name="open_note">Open note</string>
+    <string name="new_note">Create a new note</string>
+    <string name="import_note">Import</string>
+    <string name="import_note_description">Import a note from a text file</string>
+    <string name="imported_note_title">Imported note</string>
+
+    <!-- Notes list: actions, sorting, date and time filter, selection -->
+    <string name="action_select">Select</string>
+    <string name="select_note">Select note</string>
+    <string name="delete_named_title">Delete “%1$s”?</string>
+    <string name="select_all">Select all</string>
+    <string name="deselect_all">Deselect all</string>
+    <string name="cancel_selection">Cancel selection</string>
+    <string name="delete_selected">Delete (%1$d)</string>
+    <string name="notes_deleted">Selected notes deleted</string>
+    <!-- Spoken by screen readers whenever the selection changes -->
+    <plurals name="selected_count">
+        <item quantity="one">%1$d note selected for delete</item>
+        <item quantity="other">%1$d notes selected for delete</item>
+    </plurals>
+    <plurals name="delete_selected_description">
+        <item quantity="one">Delete %1$d selected note</item>
+        <item quantity="other">Delete %1$d selected notes</item>
+    </plurals>
+    <!-- Short text shown in the top bar -->
+    <string name="selected_short">%1$d selected</string>
+    <plurals name="notes_count">
+        <item quantity="one">%1$d note</item>
+        <item quantity="other">%1$d notes</item>
+    </plurals>
+    <plurals name="delete_selected_title">
+        <item quantity="one">Delete %1$d note?</item>
+        <item quantity="other">Delete %1$d notes?</item>
+    </plurals>
+
+
+    <string name="sort_by">Sort by</string>
+    <string name="sort_name">Name</string>
+    <string name="sort_name_az">Name A to Z</string>
+    <string name="sort_name_za">Name Z to A</string>
+    <string name="sort_date">Date</string>
+    <string name="sort_date_newest">Date newest</string>
+    <string name="sort_date_oldest">Date oldest</string>
+    <string name="sort_time">Time</string>
+    <string name="sort_time_newest">Time newest</string>
+    <string name="sort_time_oldest">Time oldest</string>
+    <string name="sort_reverse">Reverse order</string>
+    <string name="no_notes_found">No notes found</string>
+    <plurals name="notes_found">
+        <item quantity="one">%1$d note found</item>
+        <item quantity="other">%1$d notes found</item>
+    </plurals>
+    <plurals name="notes_found_for">
+        <item quantity="one">%1$d note found for “%2$s”</item>
+        <item quantity="other">%1$d notes found for “%2$s”</item>
+    </plurals>
+
+    <string name="filter_button">Date and time filter</string>
+    <string name="filter_button_active">Date and time filter, on</string>
+    <string name="filter_active_summary">Showing notes changed since %1$s</string>
+    <string name="filter_clear">Clear filter</string>
+    <string name="filter_date_title">Show notes changed since: choose a date</string>
+    <string name="filter_date_label">Date: %1$s</string>
+    <string name="filter_time_title">Choose a time</string>
+    <string name="filter_next">Next</string>
+    <string name="filter_back">Back</string>
+    <string name="filter_apply">Apply filter</string>
+    <string name="time_use_dial">Switch to clock dial</string>
+    <string name="time_use_keyboard">Switch to keyboard entry</string>
+    <string name="empty_filtered">No notes match your search and date filter.</string>
+
+    <!-- Editor -->
+    <string name="edit_note">Edit note</string>
+    <string name="title_hint">Title</string>
+    <string name="content_hint">Start writing…</string>
+    <string name="save">Save</string>
+    <string name="save_description">Save note now</string>
+    <string name="share_button">Share</string>
+    <string name="share_description">Share note with other apps</string>
+    <string name="share_chooser_title">Share note</string>
+    <string name="share_default_subject">Note from ClearNotes</string>
+    <string name="cloud_button">Cloud</string>
+    <string name="cloud_description">Save note to cloud storage</string>
+    <string name="cloud_dialog_title">Save to cloud</string>
+    <string name="cloud_send_to">Send to %1$s</string>
+    <string name="cloud_other">Other cloud or folder…</string>
+    <string name="cloud_other_hint">Opens Android\'s file picker, which lists every cloud service you have set up.</string>
+    <string name="cloud_app_failed">Couldn\'t open that app</string>
+    <string name="delete">Delete note</string>
+    <string name="back_to_list">Back to notes list</string>
+    <string name="default_export_name">note</string>
+
+    <!-- Delete confirmation -->
+    <string name="delete_confirm_title">Delete this note?</string>
+    <string name="delete_confirm_message">This cannot be undone.</string>
+    <string name="delete_confirm_action">Delete</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="open_settings">Open settings</string>
+    <string name="back">Back</string>
+    <string name="spell_check">Spell check / auto-correct</string>
+    <string name="spell_check_description">Pass the preference to the keyboard so it can offer spelling suggestions while you type.</string>
+    <string name="a11y_hints">Brief accessibility hints</string>
+    <string name="a11y_hints_description">Adds short spoken action hints, such as \"Open note\", for screen readers.</string>
+    <string name="storage_notice">ClearNotes stores notes on this device only. Export uses Android’s system file picker so you can save to Drive, Dropbox, or local storage without giving the app broad storage access.</string>
+
+    <!-- Messages -->
+    <string name="note_saved">Note saved</string>
+    <string name="nothing_to_save">Nothing to save yet</string>
+    <string name="note_deleted">Note deleted</string>
+    <string name="note_imported">Note imported</string>
+    <string name="note_exported">Note exported</string>
+    <string name="import_failed">Import failed</string>
+    <string name="export_failed">Export failed</string>
+</resources>
