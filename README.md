@@ -10,6 +10,12 @@ Clear Notes is made for everyone, including people who use Android screen reader
 
 Daniel, the app's creator, personally uses SandFly (created by Aaron) and Talk Forward (created by Yannick), with TalkBack as a backup if needed. He has tested Clear Notes with a screen reader and uses the app himself on a daily basis.
 
+## About the creator
+
+<img src="docs/images/daniel.svg" alt="Daniel, the creator of Clear Notes, sitting indoors with a white dog beside him" width="200">
+
+Clear Notes was created by Daniel, who uses Android screen readers himself and made this app for everyone.
+
 ## Features
 
 - Large, bold labels and generous touch targets
