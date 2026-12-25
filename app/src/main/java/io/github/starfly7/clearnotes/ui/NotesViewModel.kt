@@ -1,6 +1,9 @@
 package io.github.starfly7.clearnotes.ui
 
 import android.app.Application
+import android.content.Context
+import android.net.Uri
+import android.provider.OpenableColumns
 import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -9,6 +12,7 @@ import io.github.starfly7.clearnotes.data.Note
 import io.github.starfly7.clearnotes.data.NotesRepository
 import io.github.starfly7.clearnotes.data.SortOption
 import io.github.starfly7.clearnotes.data.sortedFor
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,6 +20,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
 
 data class NotesUiState(
     val notes: List<Note> = emptyList(),
@@ -181,6 +187,162 @@ class NotesViewModel(application: Application) : AndroidViewModel(application) {
         refreshNotes()
     }
 
+    /**
+     * Imports a PDF picked in the system file picker. The PDF keeps
+     * its format: the repository stores a copy in private storage
+     * and the PDF appears in the notes list under its file name,
+     * where tapping it opens the read-only PDF viewer. It is never
+     * converted into a text note.
+     */
+    fun importPdf(uri: Uri) {
+        viewModelScope.launch {
+            val stored = withContext(Dispatchers.IO) {
+                runCatching {
+                    val app = getApplication<Application>()
+                    val name = displayName(app, uri)
+                        ?: app.getString(R.string.pdf_default_name)
+                    app.contentResolver.openInputStream(uri)?.use { input ->
+                        repository.storePdf(input, name)
+                    }
+                }.getOrNull()
+            }
+            _uiState.update {
+                it.copy(
+                    message = if (stored != null) {
+                        R.string.pdf_imported
+                    } else {
+                        R.string.pdf_import_failed
+                    }
+                )
+            }
+            refreshNotes()
+        }
+    }
+
+    /** The private-storage copy behind a PDF list entry, for the viewer. */
+    fun pdfFile(note: Note): File? = note.pdfFileName?.let { repository.pdfFile(it) }
+
+    /**
+     * Imports a Word document picked in the system file picker. The
+     * .docx is stored byte-for-byte — a Word file stays a Word
+     * file — and appears in the notes list under its file name,
+     * where tapping it opens the read-only Word view.
+     */
+    fun importDocx(uri: Uri) {
+        viewModelScope.launch {
+            val stored = withContext(Dispatchers.IO) {
+                runCatching {
+                    val app = getApplication<Application>()
+                    val name = displayName(app, uri)
+                        ?: app.getString(R.string.docx_default_name)
+                    app.contentResolver.openInputStream(uri)?.use { input ->
+                        repository.storeDocx(input, name)
+                    }
+                }.getOrNull()
+            }
+            _uiState.update {
+                it.copy(
+                    message = if (stored != null) {
+                        R.string.docx_imported
+                    } else {
+                        R.string.docx_import_failed
+                    }
+                )
+            }
+            refreshNotes()
+        }
+    }
+
+    /** The private-storage copy behind a Word list entry, for the viewer. */
+    fun docxFile(note: Note): File? = note.docxFileName?.let { repository.docxFile(it) }
+
+    /**
+     * Imports a legacy Word document picked in the system file
+     * picker. The .doc is stored byte-for-byte — a Word file
+     * stays a Word file — and appears in the notes list under
+     * its file name, where tapping it opens the read-only Word
+     * view. The Word strings are shared with .docx: their
+     * wording names Word documents generally.
+     */
+    fun importDoc(uri: Uri) {
+        viewModelScope.launch {
+            val stored = withContext(Dispatchers.IO) {
+                runCatching {
+                    val app = getApplication<Application>()
+                    val name = displayName(app, uri)
+                        ?: app.getString(R.string.docx_default_name)
+                    app.contentResolver.openInputStream(uri)?.use { input ->
+                        repository.storeDoc(input, name)
+                    }
+                }.getOrNull()
+            }
+            _uiState.update {
+                it.copy(
+                    message = if (stored != null) {
+                        R.string.docx_imported
+                    } else {
+                        R.string.docx_import_failed
+                    }
+                )
+            }
+            refreshNotes()
+        }
+    }
+
+    /** The private-storage copy behind a legacy Word list entry, for the viewer. */
+    fun docFile(note: Note): File? = note.docFileName?.let { repository.docFile(it) }
+
+    /**
+     * Imports a plain-text file as a note, reading it off the main
+     * thread in chunks. The read is capped: a text file too large
+     * to hold as a note fails with a friendly message instead of
+     * running the app out of memory. A successful import behaves
+     * exactly like the original text import (see [importText]).
+     */
+    fun importTextFromUri(uri: Uri) {
+        viewModelScope.launch {
+            var tooLarge = false
+            val text = withContext(Dispatchers.IO) {
+                runCatching {
+                    val app = getApplication<Application>()
+                    app.contentResolver.openInputStream(uri)?.use { input ->
+                        val builder = StringBuilder()
+                        input.bufferedReader(Charsets.UTF_8).use { reader ->
+                            val chunk = CharArray(READ_CHUNK_CHARS)
+                            while (true) {
+                                val read = reader.read(chunk)
+                                if (read < 0) break
+                                builder.append(chunk, 0, read)
+                                if (builder.length > MAX_IMPORTED_TEXT_CHARS) {
+                                    tooLarge = true
+                                    break
+                                }
+                            }
+                        }
+                        builder.toString()
+                    }
+                }.getOrNull()
+            }
+            when {
+                tooLarge -> _uiState.update {
+                    it.copy(message = R.string.import_too_large)
+                }
+                text.isNullOrBlank() -> _uiState.update {
+                    it.copy(message = R.string.import_failed)
+                }
+                else -> importText(text)
+            }
+        }
+    }
+
+    /** The picked document's own file name, when the provider reports one. */
+    private fun displayName(context: Context, uri: Uri): String? =
+        runCatching {
+            context.contentResolver
+                .query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+                ?.use { cursor -> if (cursor.moveToFirst()) cursor.getString(0) else null }
+        }.getOrNull()?.takeIf { it.isNotBlank() }
+
     // ---- Settings ----
 
     fun setSpellCheck(enabled: Boolean) {
@@ -230,6 +392,10 @@ class NotesViewModel(application: Application) : AndroidViewModel(application) {
      * Returns true if something was written.
      */
     private fun persist(note: Note): Boolean {
+        // Imported-file entries (PDF, Word) are never edited, so
+        // closing a viewer has nothing to save — and must not
+        // re-stamp the entry's date.
+        if (note.isPdf || note.isDocx || note.isDoc) return false
         if (note.isBlank && repository.getNote(note.id) == null) return false
         repository.saveNote(note)
         return true
@@ -238,5 +404,8 @@ class NotesViewModel(application: Application) : AndroidViewModel(application) {
     private companion object {
         const val AUTOSAVE_DELAY_MS = 1200L
         const val MAX_IMPORTED_TITLE_LENGTH = 60
+        const val READ_CHUNK_CHARS = 8192
+        /** ~5 million characters: far beyond any real note, small enough to always fit in memory. */
+        const val MAX_IMPORTED_TEXT_CHARS = 5_000_000
     }
 }

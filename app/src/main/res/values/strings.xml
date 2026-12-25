@@ -5,7 +5,6 @@
     <!-- Notes list -->
     <string name="search_notes">Search notes</string>
     <string name="empty_notes">No notes yet.\nTap + to create one.</string>
-    <string name="empty_search">No notes match your search.</string>
     <string name="untitled">Untitled</string>
     <string name="open_note">Open note</string>
     <string name="new_note">Create a new note</string>
@@ -33,10 +32,6 @@
     </plurals>
     <!-- Short text shown in the top bar -->
     <string name="selected_short">%1$d selected</string>
-    <plurals name="notes_count">
-        <item quantity="one">%1$d note</item>
-        <item quantity="other">%1$d notes</item>
-    </plurals>
     <plurals name="delete_selected_title">
         <item quantity="one">Delete %1$d note?</item>
         <item quantity="other">Delete %1$d notes?</item>
@@ -76,7 +71,6 @@
     <string name="filter_apply">Apply filter</string>
     <string name="time_use_dial">Switch to clock dial</string>
     <string name="time_use_keyboard">Switch to keyboard entry</string>
-    <string name="empty_filtered">No notes match your search and date filter.</string>
 
     <!-- Editor -->
     <string name="edit_note">Edit note</string>
@@ -84,6 +78,8 @@
     <string name="content_hint">Start writing…</string>
     <string name="save">Save</string>
     <string name="save_description">Save note now</string>
+    <string name="export">Export</string>
+    <string name="export_description">Export note as a Word, PDF, TXT, or Markdown file</string>
     <string name="share_button">Share</string>
     <string name="share_description">Share note with other apps</string>
     <string name="share_chooser_title">Share note</string>
@@ -114,6 +110,65 @@
     <string name="a11y_hints">Brief accessibility hints</string>
     <string name="a11y_hints_description">Adds short spoken action hints, such as \"Open note\", for screen readers.</string>
     <string name="storage_notice">ClearNotes stores notes on this device only. Export uses Android’s system file picker so you can save to Drive, Dropbox, or local storage without giving the app broad storage access.</string>
+    <string name="export_explained">Export saves a copy of a note as a Word, PDF, TXT, or Markdown file that other apps can open.</string>
+
+    <!-- Updates (Settings, bottom) -->
+    <string name="current_version">Current version: %1$s</string>
+    <string name="check_for_updates">Check for updates</string>
+    <string name="checking_for_updates">Checking for updates...</string>
+    <string name="up_to_date">You\'re up to date.</string>
+    <string name="update_check_failed">Couldn\'t check for updates. Please try again later.</string>
+    <string name="update_available">Update available</string>
+    <string name="update_available_message">Version %1$s is available.</string>
+    <string name="update_install">Install</string>
+    <string name="update_details">Details</string>
+    <string name="update_dismiss">Dismiss</string>
+    <string name="whats_new_title">What\'s new in version %1$s</string>
+    <string name="no_update_details">No details were provided for this update.</string>
+    <string name="downloading_update">Downloading...</string>
+    <string name="downloading_update_percent">Downloading... %1$d%%</string>
+    <string name="download_complete">Download complete.</string>
+    <string name="download_failed">Couldn\'t download the update. Please try again later.</string>
+    <string name="installer_open_failed">Download complete, but the installer could not be opened.</string>
+    <string name="install_permission_title">Permission needed to install</string>
+    <string name="install_permission_message">The update is downloaded, but Android has not given ClearNotes permission to install apps. Open Settings and turn on \"Allow from this source\", then come back and tap Check for updates again to install it.</string>
+    <string name="install_permission_open_settings">Open Settings</string>
+    <string name="install_permission_settings_failed">Couldn\'t open Settings. Installs from ClearNotes can be allowed under Android Settings, in Apps.</string>
+    <string name="not_now">Not now</string>
+
+    <!-- Imported PDFs (read-only viewer) -->
+    <string name="pdf_badge">PDF</string>
+    <string name="pdf_viewer_title">PDF</string>
+    <string name="pdf_default_name">Imported PDF</string>
+    <string name="pdf_imported">PDF imported</string>
+    <string name="pdf_import_failed">Couldn\'t import that PDF</string>
+    <string name="pdf_opening">Opening PDF…</string>
+    <string name="pdf_open_failed">Couldn\'t open this PDF. It may be damaged or password-protected.</string>
+    <string name="pdf_read_text">Read text</string>
+    <string name="pdf_text_title">PDF text</string>
+    <string name="pdf_back_to_pages">Back to pages</string>
+    <string name="pdf_extracting">Reading the text…</string>
+    <string name="pdf_no_text">This PDF has no readable text. Its pages are pictures, so there is no text for a screen reader to read.</string>
+    <string name="pdf_text_failed">Couldn\'t read this PDF\'s text.</string>
+    <string name="pdf_text_truncated">This PDF is very long, so only the first part of its text is shown.</string>
+    <string name="word_badge">Word</string>
+    <string name="word_viewer_title">Word document</string>
+    <string name="docx_default_name">Imported Word document</string>
+    <string name="docx_imported">Word document imported</string>
+    <string name="docx_import_failed">Couldn\'t import that Word document</string>
+    <string name="docx_open_failed">Couldn\'t open this Word document. It may be damaged.</string>
+    <string name="docx_opening">Opening document…</string>
+    <string name="docx_no_text">This document has no readable text.</string>
+    <string name="docx_truncated">This document is very long, so only the first part is shown.</string>
+    <string name="import_too_large">That text file is too large to import as a note.</string>
+    <string name="save_as_title">Would you like to export it as Word, PDF, TXT, or Markdown?</string>
+    <string name="save_as_txt">TXT</string>
+    <string name="save_as_word">Word</string>
+    <string name="save_as_pdf">PDF</string>
+    <string name="save_as_markdown">Markdown</string>
+    <string name="pdf_previous_page">Previous page</string>
+    <string name="pdf_next_page">Next page</string>
+    <string name="pdf_page_indicator">Page %1$d of %2$d</string>
 
     <!-- Messages -->
     <string name="note_saved">Note saved</string>

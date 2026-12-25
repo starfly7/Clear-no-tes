@@ -23,7 +23,7 @@ import io.github.starfly7.clearnotes.R
 import io.github.starfly7.clearnotes.data.Note
 
 /**
- * Top bar: Back, title, Save, Delete (fits narrow phones).
+ * Top bar: Back, title, Export, Save, Delete (fits narrow phones).
  * Bottom bar: large Share and Cloud buttons, hidden while the keyboard is open.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -36,6 +36,7 @@ fun NoteEditorScreen(
     onContentChange: (String) -> Unit,
     onBack: () -> Unit,
     onSave: () -> Unit,
+    onExport: () -> Unit,
     onShare: () -> Unit,
     onSendToCloudApp: (CloudApp) -> Unit,
     onChooseCloudOrFolder: () -> Unit,
@@ -44,6 +45,7 @@ fun NoteEditorScreen(
     var showDeleteDialog by rememberSaveable { mutableStateOf(false) }
     var showCloudDialog by rememberSaveable { mutableStateOf(false) }
     val saveDescription = stringResource(R.string.save_description)
+    val exportDescription = stringResource(R.string.export_description)
     val keyboardOpen = WindowInsets.ime.getBottom(LocalDensity.current) > 0
 
     Scaffold(
@@ -60,6 +62,15 @@ fun NoteEditorScreen(
                     }
                 },
                 actions = {
+                    // Export sits beside Save, visible while typing: it
+                    // opens the format pop-up directly, so saving a note
+                    // as a file never hides behind the Cloud dialog.
+                    TextButton(
+                        onClick = onExport,
+                        modifier = Modifier.semantics { contentDescription = exportDescription }
+                    ) {
+                        Text(stringResource(R.string.export), fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    }
                     TextButton(
                         onClick = onSave,
                         modifier = Modifier.semantics { contentDescription = saveDescription }

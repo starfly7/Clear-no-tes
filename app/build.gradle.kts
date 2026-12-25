@@ -14,8 +14,8 @@ android {
         applicationId = "io.github.starfly7.clearnotes"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 7
+        versionName = "1.0.6"
     }
 
     buildTypes {
@@ -56,6 +56,16 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+
+    // PDF text extraction (PdfText) — the version the app has
+    // shipped with since the PDF viewer; declared here so the
+    // source builds as-is.
+    implementation(libs.pdfbox.android)
+    // Legacy Word (.doc) text extraction (DocText), via Apache
+    // POI's HWPF. Android has no built-in .doc reader; POI 3.17
+    // is the smallest route — two jars, no transitive deps.
+    implementation(libs.apache.poi)
+    implementation(libs.apache.poi.scratchpad)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)

@@ -645,6 +645,33 @@ private fun NoteCard(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
+                // Imported files carry a small format badge ("PDF"
+                // or "Word") so the entry is visibly not a text
+                // note. The card's merged semantics speak the badge
+                // along with the title, so screen readers hear it too.
+                val badge = when {
+                    note.isPdf -> stringResource(R.string.pdf_badge)
+                    note.isDocx -> stringResource(R.string.word_badge)
+                    note.isDoc -> stringResource(R.string.word_badge)
+                    else -> null
+                }
+                if (badge != null) {
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Surface(
+                        shape = RoundedCornerShape(4.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer
+                    ) {
+                        Text(
+                            text = badge,
+                            style = MaterialTheme.typography.labelMedium.copy(
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold
+                            ),
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                        )
+                    }
+                }
                 if (note.preview.isNotBlank()) {
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(

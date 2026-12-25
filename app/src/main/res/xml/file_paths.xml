@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
     <cache-path name="shared_notes" path="shared/" />
+    <!-- Lets the update flow hand a downloaded update APK (in the app's
+         external Downloads folder) to Android's package installer. -->
+    <external-files-path name="external_files" path="." />
 </paths>
