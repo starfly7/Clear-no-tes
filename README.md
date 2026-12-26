@@ -16,6 +16,8 @@ Daniel, the app's creator, personally uses SandFly (created by Aaron) and Talk F
 
 Clear Notes was created by Daniel, who uses Android screen readers himself and made this app for everyone.
 
+**The Clear family, brought to you by Dan and Serenity.**
+
 ## Features
 
 - Large, bold labels and generous touch targets
