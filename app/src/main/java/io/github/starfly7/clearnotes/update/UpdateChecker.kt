@@ -1,28 +1,25 @@
 package io.github.starfly7.clearnotes.update
 
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
-import android.os.Environment
-import android.provider.Settings
-import androidx.core.content.FileProvider
+import android.content.pm.PackageManager
 import org.json.JSONObject
-import java.io.File
-import java.io.FileOutputStream
 import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * User-initiated update check and download.
+ * User-initiated update check.
  *
  * The network is touched in exactly two places: when the user taps
  * "Check for updates" in Settings, and once per cold launch, when
  * the app runs one silent check (see ClearNotesApp) that only
  * speaks up if a newer version exists. There is no background
- * polling. A download starts only after the user taps "Install" on
- * the update alert. Installing is handed to Android's own package
- * installer, which shows its normal prompt — this app never
- * installs anything by itself.
+ * polling.
+ *
+ * This is the Play Store build: it only ever checks. Copies from
+ * the Play Store are updated by the Play Store itself, so this
+ * build never downloads an update package and never tries to
+ * install one; the update alert simply points the user to the
+ * Play Store.
  *
  * All of the network and file work here is blocking; call it from a
  * background dispatcher. Every failure is thrown to the caller,
@@ -44,7 +41,12 @@ object UpdateChecker {
          * the same API response as the tag and assets — no second
          * fetch. Empty when the release has no notes.
          */
-        val notes: String
+        val notes: String,
+        /**
+         * The SHA-256 digest (hex) GitHub published for the APK
+         * asset, when the API provided one.
+         */
+        val apkDigest: String?
     )
 
     /** The versionName Android reports for the installed copy. */
@@ -111,17 +113,27 @@ object UpdateChecker {
                 ?: throw IllegalStateException("Release has no assets")
             for (i in 0 until assets.length()) {
                 val asset = assets.optJSONObject(i) ?: continue
-                val name = asset.optString("name")
-                if (name.endsWith(".apk", ignoreCase = true)) {
-                    val url = asset.optString("browser_download_url")
-                    if (url.isNotEmpty()) {
-                        return ReleaseInfo(
-                            version = tag.removePrefix("v").removePrefix("V"),
-                            apkName = name,
-                            apkUrl = url,
-                            notes = notes
-                        )
+                // Only a plain, safe file name counts: no path
+                // separators, no traversal, nothing but a simple
+                // ".apk" name.
+                val name = safeApkFileName(asset.optString("name")) ?: continue
+                val url = asset.optString("browser_download_url")
+                if (url.isNotEmpty()) {
+                    // GitHub publishes a "sha256:<hex>" digest per
+                    // asset; it is carried with the release info.
+                    val digest = asset.optString("digest")
+                    val apkDigest = if (digest.startsWith("sha256:")) {
+                        digest.removePrefix("sha256:")
+                    } else {
+                        null
                     }
+                    return ReleaseInfo(
+                        version = tag.removePrefix("v").removePrefix("V"),
+                        apkName = name,
+                        apkUrl = url,
+                        notes = notes,
+                        apkDigest = apkDigest
+                    )
                 }
             }
             throw IllegalStateException("Release has no APK asset")
@@ -131,86 +143,19 @@ object UpdateChecker {
     }
 
     /**
-     * Download the release APK into the app's external Downloads
-     * folder, reporting progress as a percentage (the final call is
-     * always 100). Throws on failure; a partial file is removed.
+     * Reduce a release asset name to a plain file name: only the
+     * final path segment, only letters, digits, dots, dashes and
+     * underscores, and it must end in ".apk". Anything else is
+     * rejected, so only a release that carries a plainly named APK
+     * asset counts as an available update.
      */
-    fun downloadApk(
-        context: Context,
-        release: ReleaseInfo,
-        onProgress: (Int) -> Unit
-    ): File {
-        val dir = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
-            ?: File(context.filesDir, "Downloads").apply { mkdirs() }
-        val target = File(dir, release.apkName)
-        val connection = openConnection(URL(release.apkUrl))
-        try {
-            val code = connection.responseCode
-            if (code !in 200..299) {
-                throw IllegalStateException("Download answered $code")
-            }
-            val total = connection.contentLengthLong
-            var copied = 0L
-            var lastPercent = -1
-            connection.inputStream.use { input ->
-                FileOutputStream(target).use { output ->
-                    val buffer = ByteArray(16 * 1024)
-                    while (true) {
-                        val read = input.read(buffer)
-                        if (read < 0) break
-                        output.write(buffer, 0, read)
-                        copied += read
-                        if (total > 0) {
-                            val percent = ((copied * 100) / total).toInt()
-                            if (percent != lastPercent) {
-                                lastPercent = percent
-                                onProgress(percent)
-                            }
-                        }
-                    }
-                }
-            }
-            if (total > 0 && copied != total) {
-                throw IllegalStateException("Download incomplete: $copied of $total bytes")
-            }
-            onProgress(100)
-            return target
-        } catch (e: Exception) {
-            target.delete()
-            throw e
-        } finally {
-            connection.disconnect()
+    private fun safeApkFileName(raw: String): String? {
+        val base = raw.substringAfterLast('/').substringAfterLast('\\')
+        return base.takeIf {
+            it.length in 1..128 &&
+                it.endsWith(".apk", ignoreCase = true) &&
+                it.all { ch -> ch.isLetterOrDigit() || ch == '.' || ch == '-' || ch == '_' }
         }
-    }
-
-    /** True when Android will let this app hand an APK to the installer. */
-    fun canInstallPackages(context: Context): Boolean =
-        context.packageManager.canRequestPackageInstalls()
-
-    /**
-     * Hand a downloaded APK to Android's own package installer. The
-     * system shows its normal install prompt and the user confirms
-     * (or cancels) there.
-     */
-    fun openInstaller(context: Context, apk: File) {
-        val uri = FileProvider.getUriForFile(
-            context, context.packageName + ".fileprovider", apk
-        )
-        val intent = Intent(Intent.ACTION_VIEW).apply {
-            setDataAndType(uri, "application/vnd.android.package-archive")
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-        context.startActivity(intent)
-    }
-
-    /** Open the system page where the user can allow installs from this app. */
-    fun openInstallPermissionSettings(context: Context) {
-        val intent = Intent(
-            Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-            Uri.parse("package:" + context.packageName)
-        ).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
-        context.startActivity(intent)
     }
 
     private fun openConnection(url: URL): HttpURLConnection {

@@ -97,12 +97,12 @@ fun DateTimeFilterFlow(
                     enabled = selectedDate != null,
                     modifier = Modifier.heightIn(min = 48.dp)
                 ) {
-                    Text(stringResource(R.string.filter_next), fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.filter_next), fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
                 TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text(stringResource(R.string.cancel), fontSize = 16.sp)
+                    Text(stringResource(R.string.cancel), fontSize = 18.sp)
                 }
             }
         ) {
@@ -150,7 +150,7 @@ fun DateTimeFilterFlow(
                             text = stringResource(
                                 if (useKeyboardTimeEntry) R.string.time_use_dial else R.string.time_use_keyboard
                             ),
-                            fontSize = 16.sp
+                            fontSize = 18.sp
                         )
                     }
                 }
@@ -168,7 +168,7 @@ fun DateTimeFilterFlow(
                     },
                     modifier = Modifier.heightIn(min = 48.dp)
                 ) {
-                    Text(stringResource(R.string.filter_apply), fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.filter_apply), fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
@@ -176,7 +176,7 @@ fun DateTimeFilterFlow(
                     onClick = { showTimeStep = false },
                     modifier = Modifier.heightIn(min = 48.dp)
                 ) {
-                    Text(stringResource(R.string.filter_back), fontSize = 16.sp)
+                    Text(stringResource(R.string.filter_back), fontSize = 18.sp)
                 }
             }
         )

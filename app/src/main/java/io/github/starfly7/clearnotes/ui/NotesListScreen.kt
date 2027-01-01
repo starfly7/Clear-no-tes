@@ -110,7 +110,9 @@ fun NotesListScreen(
     onToggleSelection: (String) -> Unit,
     onToggleSelectAll: () -> Unit,
     onDeleteSelected: () -> Unit,
-    onDeleteNote: (String) -> Unit
+    onDeleteNote: (String) -> Unit,
+    onCopyNote: (Note) -> Unit,
+    onShareNote: (Note) -> Unit
 ) {
     val importDescription = stringResource(R.string.import_note_description)
     val dateFormat = remember { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT) }
@@ -195,7 +197,9 @@ fun NotesListScreen(
                     actions = {
                         TextButton(
                             onClick = onImport,
-                            modifier = Modifier.semantics { contentDescription = importDescription }
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .semantics { contentDescription = importDescription }
                         ) {
                             Text(
                                 text = stringResource(R.string.import_note),
@@ -288,7 +292,7 @@ fun NotesListScreen(
                     ) {
                         Text(
                             text = stringResource(R.string.filter_clear),
-                            fontSize = 16.sp,
+                            fontSize = 18.sp,
                             fontWeight = FontWeight.Bold
                         )
                     }
@@ -344,7 +348,9 @@ fun NotesListScreen(
                             onOpen = { onNoteClick(note) },
                             onToggleSelect = { onToggleSelection(note.id) },
                             onStartSelect = { onEnterSelection(note.id) },
-                            onDelete = { noteIdToDelete = note.id }
+                            onDelete = { noteIdToDelete = note.id },
+                            onCopy = { onCopyNote(note) },
+                            onShare = { onShareNote(note) }
                         )
                     }
                 }
@@ -451,7 +457,7 @@ private fun ListActionsRow(
         OutlinedButton(onClick = onFilter, modifier = Modifier.heightIn(min = 48.dp)) {
             Text(
                 text = stringResource(if (filterActive) R.string.filter_button_active else R.string.filter_button),
-                fontSize = 16.sp,
+                fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold
             )
         }
@@ -462,7 +468,7 @@ private fun ListActionsRow(
         ) {
             Text(
                 text = stringResource(R.string.action_select),
-                fontSize = 16.sp,
+                fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold
             )
         }
@@ -560,7 +566,7 @@ private fun SortButtons(current: SortOption, onSortChange: (SortOption) -> Unit)
                     label = {
                         Text(
                             text = stringResource(if (selected) current.labelRes() else field.labelRes()),
-                            fontSize = 16.sp
+                            fontSize = 18.sp
                         )
                     }
                 )
@@ -580,10 +586,14 @@ private fun NoteCard(
     onOpen: () -> Unit,
     onToggleSelect: () -> Unit,
     onStartSelect: () -> Unit,
-    onDelete: () -> Unit
+    onDelete: () -> Unit,
+    onCopy: () -> Unit,
+    onShare: () -> Unit
 ) {
     val dateFormat = remember { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT) }
     val deleteActionLabel = stringResource(R.string.delete)
+    val copyActionLabel = stringResource(R.string.copy_note)
+    val shareActionLabel = stringResource(R.string.share_note)
     val openLabel = if (showActionHint) stringResource(R.string.open_note) else null
     val selectLabel = if (showActionHint) stringResource(R.string.select_note) else null
 
@@ -607,6 +617,8 @@ private fun NoteCard(
     } else {
         Modifier.semantics {
             customActions = listOf(
+                CustomAccessibilityAction(label = shareActionLabel, action = { onShare(); true }),
+                CustomAccessibilityAction(label = copyActionLabel, action = { onCopy(); true }),
                 CustomAccessibilityAction(label = deleteActionLabel, action = { onDelete(); true })
             )
         }

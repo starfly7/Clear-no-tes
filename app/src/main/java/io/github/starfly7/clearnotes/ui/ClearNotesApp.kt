@@ -8,11 +8,15 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -22,9 +26,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.starfly7.clearnotes.R
@@ -44,6 +52,7 @@ private var launchUpdateCheckDone = false
 fun ClearNotesApp(viewModel: NotesViewModel) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var showSettings by rememberSaveable { mutableStateOf(false) }
+    var showHelp by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
     val note = state.currentNote
     val cloudApps = remember { installedCloudApps(context) }
@@ -156,9 +165,10 @@ fun ClearNotesApp(viewModel: NotesViewModel) {
         }
     }
 
-    // System back: close settings first, then the editor, then leave selection mode.
-    BackHandler(enabled = showSettings || note != null || state.selectionMode) {
+    // System back: close help first, then settings, then the editor, then leave selection mode.
+    BackHandler(enabled = showHelp || showSettings || note != null || state.selectionMode) {
         when {
+            showHelp -> showHelp = false
             showSettings -> showSettings = false
             note != null -> viewModel.closeEditor()
             else -> viewModel.exitSelectionMode()
@@ -166,11 +176,22 @@ fun ClearNotesApp(viewModel: NotesViewModel) {
     }
 
     when {
+        showHelp -> HelpScreen(
+            onBack = { showHelp = false }
+        )
+
         showSettings -> SettingsScreen(
             spellCheckEnabled = state.spellCheckEnabled,
             accessibilityHintsEnabled = state.accessibilityHintsEnabled,
+            themeMode = state.themeMode,
+            resumeReadingEnabled = state.resumeReadingEnabled,
+            resumeEditingEnabled = state.resumeEditingEnabled,
             onSpellCheckChange = viewModel::setSpellCheck,
             onAccessibilityHintsChange = viewModel::setAccessibilityHints,
+            onThemeModeChange = viewModel::setThemeMode,
+            onResumeReadingChange = viewModel::setResumeReadingEnabled,
+            onResumeEditingChange = viewModel::setResumeEditingEnabled,
+            onOpenHelp = { showHelp = true },
             onBack = { showSettings = false }
         )
 
@@ -180,7 +201,10 @@ fun ClearNotesApp(viewModel: NotesViewModel) {
             PdfViewerScreen(
                 title = note.title,
                 file = viewModel.pdfFile(note),
-                onBack = viewModel::closeEditor
+                startPage = viewModel.pdfStartPage(note),
+                onPageChange = { page -> viewModel.onPdfPageRead(note, page) },
+                onBack = viewModel::closeEditor,
+                onEditAsNote = { viewModel.createEditableNoteFromPdf(note) }
             )
         }
 
@@ -206,9 +230,12 @@ fun ClearNotesApp(viewModel: NotesViewModel) {
 
         note != null -> NoteEditorScreen(
             note = note,
+            isNewNote = state.currentNoteIsNew,
             spellCheckEnabled = state.spellCheckEnabled,
+            initialCursor = state.editorCursorStart,
             onTitleChange = viewModel::updateTitle,
             onContentChange = viewModel::updateContent,
+            onCursorChange = viewModel::onEditorCursorChange,
             onBack = viewModel::closeEditor,
             onSave = viewModel::saveNow,
             onExport = { showSaveAsDialog = true },
@@ -247,7 +274,9 @@ fun ClearNotesApp(viewModel: NotesViewModel) {
             onToggleSelection = viewModel::toggleSelection,
             onToggleSelectAll = viewModel::toggleSelectAll,
             onDeleteSelected = viewModel::deleteSelectedNotes,
-            onDeleteNote = viewModel::deleteNoteById
+            onDeleteNote = viewModel::deleteNoteById,
+            onCopyNote = viewModel::copyNoteText,
+            onShareNote = { note -> shareNote(context, note) }
         )
     }
 
@@ -262,28 +291,31 @@ fun ClearNotesApp(viewModel: NotesViewModel) {
                 Column {
                     Button(
                         onClick = { launchSaveAs(ExportFormat.WORD) },
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                     ) { Text(stringResource(R.string.save_as_word)) }
                     Spacer(modifier = Modifier.height(8.dp))
                     Button(
                         onClick = { launchSaveAs(ExportFormat.PDF) },
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                     ) { Text(stringResource(R.string.save_as_pdf)) }
                     Spacer(modifier = Modifier.height(8.dp))
                     Button(
                         onClick = { launchSaveAs(ExportFormat.TXT) },
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                     ) { Text(stringResource(R.string.save_as_txt)) }
                     Spacer(modifier = Modifier.height(8.dp))
                     Button(
                         onClick = { launchSaveAs(ExportFormat.MARKDOWN) },
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                     ) { Text(stringResource(R.string.save_as_markdown)) }
                 }
             },
             confirmButton = {},
             dismissButton = {
-                TextButton(onClick = { showSaveAsDialog = false }) {
+                TextButton(
+                    onClick = { showSaveAsDialog = false },
+                    modifier = Modifier.heightIn(min = 48.dp)
+                ) {
                     Text(stringResource(R.string.cancel))
                 }
             }
@@ -294,6 +326,51 @@ fun ClearNotesApp(viewModel: NotesViewModel) {
     // Dismiss), driven by the silent launch check above and
     // shared with the manual check in Settings.
     UpdateFlowDialogs(launchUpdateFlow)
+
+    // While "Edit as note" reads a scanned PDF's pages (OCR),
+    // this dialog says what the app is doing and how far it
+    // has got: once the first page is read it counts pages —
+    // "Reading page 3 of 25" — in a live region, so a screen
+    // reader announces the count as it changes instead of the
+    // reading being silent until it ends. The Cancel button
+    // is the way out: it stops the reading between pages.
+    // Tapping outside does nothing; the dialog is gone the
+    // moment the reading ends, one way or the other.
+    if (state.pdfEditWorking) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text(stringResource(R.string.pdf_edit_as_note)) },
+            text = {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    CircularProgressIndicator()
+                    Spacer(modifier = Modifier.width(16.dp))
+                    Text(
+                        text = if (state.pdfEditPages > 0) {
+                            stringResource(
+                                R.string.pdf_ocr_progress,
+                                state.pdfEditPage,
+                                state.pdfEditPages
+                            )
+                        } else {
+                            stringResource(R.string.pdf_ocr_working)
+                        },
+                        modifier = Modifier.semantics {
+                            liveRegion = LiveRegionMode.Polite
+                        }
+                    )
+                }
+            },
+            confirmButton = {},
+            dismissButton = {
+                TextButton(
+                    onClick = { viewModel.cancelPdfEdit() },
+                    modifier = Modifier.heightIn(min = 48.dp)
+                ) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        )
+    }
 }
 
 /** The kind of file the import picker handed back, detected from its name or type. */

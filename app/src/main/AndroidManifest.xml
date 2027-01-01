@@ -6,11 +6,10 @@
          plus one silent check per launch that only speaks up if a
          newer version exists. -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Only so the update flow above can hand a user-downloaded update
-         to Android's standard installer (which still asks the user to
-         confirm). Declaring it makes the per-app "Allow from this
-         source" setting real; the app never installs anything itself. -->
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- No REQUEST_INSTALL_PACKAGES in this Play build: copies from
+         the Play Store are updated by the Play Store itself, so the
+         update flow only checks and points there; it never downloads
+         or installs a package (see update/UpdateChecker.kt). -->
 
     <!-- Lets the app see which cloud storage apps are installed and which apps can receive shared text. -->
     <queries>

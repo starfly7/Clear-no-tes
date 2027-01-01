@@ -82,17 +82,30 @@ private const val MAX_PAGE_PIXELS = 2400
  * which is a polite live region so page turns are announced. For
  * the words themselves, the "Read text" action opens the PDF's
  * extracted text (see [PdfText]) in plain, speakable text views.
+ * The "Edit as note" action beside it makes a new editable note
+ * from that same extracted text; the PDF itself is never
+ * changed — this viewer stays read-only.
  *
  * A PDF that cannot be opened — password-protected, damaged, or
  * its stored copy missing — shows a plain message and returns to
  * the notes list. It never crashes the app.
+ *
+ * The viewer opens on [startPage] — the page where reading last
+ * stopped, when the app passes one — and reports every page it
+ * shows through [onPageChange], which is how that place is
+ * remembered for the next visit. The start page is applied only
+ * on the first open of a visit: a rotation restores the page the
+ * reader is actually on, not the older saved one.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PdfViewerScreen(
     title: String,
     file: File?,
-    onBack: () -> Unit
+    startPage: Int = 0,
+    onPageChange: (Int) -> Unit = {},
+    onBack: () -> Unit,
+    onEditAsNote: () -> Unit
 ) {
     val context = LocalContext.current
     val openFailedMessage = stringResource(R.string.pdf_open_failed)
@@ -107,6 +120,9 @@ fun PdfViewerScreen(
     var pageCount by remember { mutableStateOf(0) }
     var failed by remember { mutableStateOf(false) }
     var pageIndex by rememberSaveable { mutableStateOf(0) }
+    // True once the saved start page has been applied for this
+    // visit; after that the reader's own page is the one kept.
+    var startApplied by rememberSaveable { mutableStateOf(false) }
     var pageBitmap by remember { mutableStateOf<Bitmap?>(null) }
     var contentWidthPx by remember { mutableStateOf(0) }
     // True while the extracted-text view replaces the page view.
@@ -137,7 +153,12 @@ fun PdfViewerScreen(
                         fd to r
                     }
                 } catch (e: Exception) {
-                    runCatching { fd.close() }
+                    try {
+                        fd.close()
+                    } catch (_: Throwable) {
+                        // Already failing to open; a failed
+                        // close adds nothing to the report.
+                    }
                     throw e
                 }
             }.getOrNull()
@@ -148,10 +169,24 @@ fun PdfViewerScreen(
             descriptor = opened.first
             renderer = opened.second
             pageCount = opened.second.pageCount
-            // A restored page number from a different, shorter PDF
-            // must never be used to open a page that does not exist.
+            if (!startApplied) {
+                // First open of this visit: start where reading
+                // last stopped, as passed in.
+                pageIndex = startPage
+                startApplied = true
+            }
+            // A page number from a different, shorter PDF must
+            // never be used to open a page that does not exist.
             pageIndex = pageIndex.coerceIn(0, opened.second.pageCount - 1)
         }
+    }
+
+    // Report the page being read, so the next visit can start
+    // there. Only once the document is open: before that,
+    // pageIndex still holds whatever it was restored with, and
+    // reporting it would save a place nobody chose.
+    LaunchedEffect(renderer, pageIndex) {
+        if (renderer != null) onPageChange(pageIndex)
     }
 
     // Failure: one plain message, then back to the list.
@@ -217,8 +252,16 @@ fun PdfViewerScreen(
             val r = renderer
             val fd = descriptor
             pdfExecutor.execute {
-                runCatching { r?.close() }
-                runCatching { fd?.close() }
+                try {
+                    r?.close()
+                } catch (_: Throwable) {
+                    // Best-effort close at teardown.
+                }
+                try {
+                    fd?.close()
+                } catch (_: Throwable) {
+                    // Best-effort close at teardown.
+                }
             }
             pdfExecutor.shutdown()
         }
@@ -260,11 +303,28 @@ fun PdfViewerScreen(
                     // screen readers. Offered only once the PDF has
                     // opened successfully.
                     if (pageCount > 0) {
-                        TextButton(onClick = { showText = true }) {
+                        TextButton(
+                            onClick = { showText = true },
+                            modifier = Modifier.heightIn(min = 48.dp)
+                        ) {
                             Text(
                                 text = stringResource(R.string.pdf_read_text),
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 16.sp
+                                fontSize = 18.sp
+                            )
+                        }
+                        // Makes a NEW editable note from this
+                        // PDF's extracted text and opens it in
+                        // the editor. The PDF itself is never
+                        // changed — it stays read-only.
+                        TextButton(
+                            onClick = onEditAsNote,
+                            modifier = Modifier.heightIn(min = 48.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.pdf_edit_as_note),
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 18.sp
                             )
                         }
                     }
@@ -438,7 +498,7 @@ private fun PdfTextPanel(
                     if (state.truncated) {
                         Text(
                             text = stringResource(R.string.pdf_text_truncated),
-                            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp),
+                            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 16.sp),
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }

@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Italian translation, provided by a volunteer translator from the
+     community (returned 2026-12-30). Entries whose English text lives
+     outside string resources (the Help screen's paragraphs and the
+     cloud services' names) are not here; the strings added after the
+     translation was made (donate entry, PDF "Edit as note", the update
+     verification message, the Help button's description) fall back to
+     English until a later translation round covers them. -->
+<resources>
+    <string name="app_name">ClearNotes</string>
+
+    <!-- Notes list -->
+    <string name="search_notes">Cerca note</string>
+    <string name="empty_notes">Nessuna nota ancora.\nTocca \"Crea una nuova nota\" per crearne una.</string>
+    <string name="untitled">Senza nome</string>
+    <string name="open_note">Apri nota</string>
+    <string name="new_note">Crea una nuova nota</string>
+    <string name="import_note">Importa</string>
+    <string name="import_note_description">Importa  nota da un file di testo</string>
+    <string name="imported_note_title">Nota importata</string>
+
+    <!-- Notes list: actions, sorting, date and time filter, selection -->
+    <string name="action_select">seleziona</string>
+    <string name="select_note">Seleziona nota</string>
+    <string name="delete_named_title">Eliminare “%1$s”?</string>
+    <string name="select_all">Seleziona tutto</string>
+    <string name="deselect_all">Deseleziona tutto</string>
+    <string name="cancel_selection">Annulla selezione</string>
+    <string name="delete_selected">Elimina (%1$d)</string>
+    <string name="notes_deleted">Le note selezionate sono state eliminate</string>
+    <!-- Spoken by screen readers whenever the selection changes -->
+    <plurals name="selected_count">
+        <item quantity="one">%1$d nota selezionata per l\'eliminazione</item>
+        <item quantity="other">%1$d note selezionate per l\'eliminazione</item>
+    </plurals>
+    <plurals name="delete_selected_description">
+        <item quantity="one">elimina %1$d nota selezionata</item>
+        <item quantity="other">Elimina %1$d note selezionate</item>
+    </plurals>
+    <!-- Short text shown in the top bar -->
+    <string name="selected_short">%1$d selezionate</string>
+    <plurals name="delete_selected_title">
+        <item quantity="one">Eliminare %1$d nota?</item>
+        <item quantity="other">Eliminare %1$d note?</item>
+    </plurals>
+
+
+    <string name="sort_by">Ordina per</string>
+    <string name="sort_name">Nome</string>
+    <string name="sort_name_az">Nome da A a Z</string>
+    <string name="sort_name_za">Nome da Z ad A</string>
+    <string name="sort_date">Data</string>
+    <string name="sort_date_newest">Data più recente</string>
+    <string name="sort_date_oldest">Data meno recente</string>
+    <string name="sort_time">Ora di creazione</string>
+    <string name="sort_time_newest">Ora: prima le più nuove</string>
+    <string name="sort_time_oldest">Ora: prima le più vecchie</string>
+    <string name="sort_reverse">Invertire l\'ordine</string>
+    <string name="no_notes_found">Nessuna nota trovata</string>
+    <plurals name="notes_found">
+        <item quantity="one">%1$d nota trovata</item>
+        <item quantity="other">%1$d note trovate</item>
+    </plurals>
+    <plurals name="notes_found_for">
+        <item quantity="one">%1$d nota trovata per “%2$s”</item>
+        <item quantity="other">%1$d note trovate per “%2$s”</item>
+    </plurals>
+
+    <string name="filter_button">Filtro per data e ora</string>
+    <string name="filter_button_active">filtro per data e ora, attivo</string>
+    <string name="filter_active_summary">Mostro le note modificate da %1$s</string>
+    <string name="filter_clear">Cancella filtro</string>
+    <string name="filter_date_title">Mostrare le note modificate a partire da: scegliere una data</string>
+    <string name="filter_date_label">data: %1$s</string>
+    <string name="filter_time_title">Scegliere un orario</string>
+    <string name="filter_next">Avanti</string>
+    <string name="filter_back">Indietro</string>
+    <string name="filter_apply">Applica filtro</string>
+    <string name="time_use_dial">Passare alle cifre dell\'orologio</string>
+    <string name="time_use_keyboard">Passare all\'immissione da tastiera</string>
+
+    <!-- Editor -->
+    <string name="edit_note">Modifica nota</string>
+    <string name="title_hint">Titolo</string>
+    <string name="content_hint">Inizia a scrivere</string>
+    <string name="save">Salva</string>
+    <string name="save_description">salva la nota ora</string>
+    <string name="export">Esporta</string>
+    <string name="export_description">Esporta  nota come un file Word, PDF, TXT, o Markdown</string>
+    <string name="share_button">Condividi</string>
+    <string name="share_description">Condividi nota con altre applicazioni</string>
+    <string name="share_chooser_title">Condividi nota</string>
+    <string name="share_default_subject">Nota di ClearNotes</string>
+    <string name="cloud_button">Cloud</string>
+    <string name="cloud_description">Salva nota nel Cloud</string>
+    <string name="cloud_dialog_title">Salva nel cloud</string>
+    <string name="cloud_send_to">Invia a %1$s</string>
+    <string name="cloud_other">Altro cloud o cartella</string>
+    <string name="cloud_other_hint">apre il selettore di file di Android, che elenca tutti i servizi Cloud installati</string>
+    <string name="cloud_app_failed">Impossibile aprire l\'App</string>
+    <string name="delete">Elimina nota</string>
+    <string name="copy_note">Copia nota</string>
+    <string name="share_note">Condividi nota</string>
+    <string name="back_to_list">Torna alla lista delle note</string>
+    <string name="default_export_name">Nota</string>
+
+    <!-- Delete confirmation -->
+    <string name="delete_confirm_title">Eliminare questa nota?</string>
+    <string name="delete_confirm_message">L\'operazione è irreversibile</string>
+    <string name="delete_confirm_action">Elimina</string>
+    <string name="cancel">Annulla</string>
+
+    <!-- Settings -->
+    <string name="settings">Impostazioni</string>
+    <string name="open_settings">Apri impostazioni</string>
+    <string name="back">Indietro</string>
+    <string name="spell_check">controllo ortografico / correzione automatica</string>
+    <string name="spell_check_description">Trasferire le preferenze alla tastiera, così potrà fornire suggerimenti ortografici mentre si scrive</string>
+    <string name="a11y_hints">Brevi suggerimenti di accessibilità</string>
+    <string name="theme">Tema</string>
+    <string name="theme_description">Scegli l\'aspetto di Clear Notes: segui il telefono, sempre chiaro o sempre scuro.</string>
+    <string name="theme_system">Usa tema di sistema</string>
+    <string name="theme_light">Chiaro</string>
+    <string name="theme_dark">Scuro</string>
+    <string name="a11y_hints_description">Aggiunge brevi suggerimenti sulle azioni, come \"Apri nota\" per gli screen reader</string>
+    <string name="storage_notice">ClearNotes archivia le note esclusivamente sul dispositivo. La funzione Esporta usa il selettore di file di Android,, così è \' possibile salvare su Drive, Dropbox o sul dispositivo, senza concedere all\'app l\'accesso esteso all\'archivio.</string>
+    <string name="export_explained">Esporta salva una copia della nota come file Word, PDF, TXT, o Markdown, che può essere aperto da altre applicazioni</string>
+    <string name="brought_to_you">A cura del Team Clear, con tecnologia Serenità.</string>
+    <string name="help">Aiuto</string>
+
+    <!-- Updates (Settings, bottom) -->
+    <string name="current_version">Versione attuale: %1$s</string>
+    <string name="check_for_updates">controlla aggiornamenti</string>
+    <string name="checking_for_updates">Verifico la presenza di aggiornamenti</string>
+    <string name="up_to_date">L\'app è aggiornata.</string>
+    <string name="update_check_failed">Impossibile verificare la presenza di aggiornamenti. Riprovare più tardi.</string>
+    <string name="update_available">Aggiornamento disponibile.</string>
+    <string name="update_details">Dettagli</string>
+    <string name="update_dismiss">Annulla</string>
+    <string name="whats_new_title">Novità nella versione %1$s</string>
+    <string name="no_update_details">Non sono stati forniti dettagli per questo aggiornamento.</string>
+
+    <!-- Imported PDFs (read-only viewer) -->
+    <string name="pdf_badge">PDF</string>
+    <string name="pdf_default_name">PDF importati</string>
+    <string name="pdf_imported">PDF importato</string>
+    <string name="pdf_import_failed">Impossibile importare questo PDF</string>
+    <string name="pdf_opening">Apertura PDF</string>
+    <string name="pdf_open_failed">Impossibile aprire questo PDF. Potrebbe essere danneggiato o protetto da password.</string>
+    <string name="pdf_read_text">Leggi testo</string>
+    <string name="pdf_text_title">testo del PDF</string>
+    <string name="pdf_back_to_pages">Torna alle pagine</string>
+    <string name="pdf_extracting">Lettura del testo</string>
+    <string name="pdf_no_text">Questo PDF non contiene testo leggibile. Le pagine sono immagini, quindi non è presente del testo leggibile dallo screen reader.</string>
+    <string name="pdf_text_failed">Impossibile leggere il testo del PDF.</string>
+    <string name="pdf_text_truncated">Questo PDF è molto lungo, quindi viene mostrata soltanto la prima parte del testo.</string>
+    <string name="word_badge">Word</string>
+    <string name="word_viewer_title">documento Word</string>
+    <string name="docx_default_name">Documenti Word importati</string>
+    <string name="docx_imported">Documento Word importato</string>
+    <string name="docx_import_failed">Impossibile importare questo documento Word</string>
+    <string name="docx_open_failed">Impossibile aprire questo documento Word</string>
+    <string name="docx_opening">Apertura del documento</string>
+    <string name="docx_no_text">Questo documento non contiene testo leggibile</string>
+    <string name="docx_truncated">questo documento è molto lungo, quindi viene mostrata solo la prima parte.</string>
+    <string name="import_too_large">Il file di testo è troppo grande per essere importato come nota.</string>
+    <string name="save_as_title">Si desidera esportarlo come file Word, PDF, TXT o markdown?</string>
+    <string name="save_as_txt">TXT</string>
+    <string name="save_as_markdown">Markdown</string>
+    <string name="pdf_previous_page">Pagina precedente</string>
+    <string name="pdf_next_page">Pagina successiva</string>
+    <string name="pdf_page_indicator">Pagina %1$d di %2$d</string>
+
+    <!-- Messages -->
+    <string name="note_saved">Nota salvata</string>
+    <string name="nothing_to_save">Ancora nulla da salvare</string>
+    <string name="note_deleted">Nota eliminata</string>
+    <string name="note_copied">Nota copiata</string>
+    <string name="note_copy_no_text">Nessun testo da copiare</string>
+    <string name="note_copy_failed">Impossibile copiare questa nota</string>
+    <string name="note_imported">Nota importata</string>
+    <string name="note_exported">Nota esportata</string>
+    <string name="import_failed">Importazione fallita</string>
+    <string name="export_failed">Esportazione fallita</string>
+</resources>

@@ -4,7 +4,7 @@
 
     <!-- Notes list -->
     <string name="search_notes">Search notes</string>
-    <string name="empty_notes">No notes yet.\nTap + to create one.</string>
+    <string name="empty_notes">No notes yet.\nTap \"Create a New Note\" to create one.</string>
     <string name="untitled">Untitled</string>
     <string name="open_note">Open note</string>
     <string name="new_note">Create a new note</string>
@@ -46,8 +46,8 @@
     <string name="sort_date_newest">Date newest</string>
     <string name="sort_date_oldest">Date oldest</string>
     <string name="sort_time">Time</string>
-    <string name="sort_time_newest">Time newest</string>
-    <string name="sort_time_oldest">Time oldest</string>
+    <string name="sort_time_newest">Time: Newest first</string>
+    <string name="sort_time_oldest">Time: Oldest first</string>
     <string name="sort_reverse">Reverse order</string>
     <string name="no_notes_found">No notes found</string>
     <plurals name="notes_found">
@@ -92,6 +92,8 @@
     <string name="cloud_other_hint">Opens Android\'s file picker, which lists every cloud service you have set up.</string>
     <string name="cloud_app_failed">Couldn\'t open that app</string>
     <string name="delete">Delete note</string>
+    <string name="copy_note">Copy note</string>
+    <string name="share_note">Share note</string>
     <string name="back_to_list">Back to notes list</string>
     <string name="default_export_name">note</string>
 
@@ -108,33 +110,42 @@
     <string name="spell_check">Spell check / auto-correct</string>
     <string name="spell_check_description">Pass the preference to the keyboard so it can offer spelling suggestions while you type.</string>
     <string name="a11y_hints">Brief accessibility hints</string>
+    <string name="theme">Theme</string>
+    <string name="theme_description">Choose how Clear Notes looks: follow your phone, always light, or always dark.</string>
+    <string name="theme_system">Use System Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
     <string name="a11y_hints_description">Adds short spoken action hints, such as \"Open note\", for screen readers.</string>
+    <string name="settings_other">Other</string>
+    <string name="resume_reading">Pick up where you left off reading</string>
+    <string name="resume_reading_description">When you open a PDF again, it opens on the page where you stopped reading.</string>
+    <string name="resume_editing">Pick up where you left off writing</string>
+    <string name="resume_editing_description">When you open a note again, the cursor is where you left it, so you can keep writing from there.</string>
     <string name="storage_notice">ClearNotes stores notes on this device only. Export uses Android’s system file picker so you can save to Drive, Dropbox, or local storage without giving the app broad storage access.</string>
     <string name="export_explained">Export saves a copy of a note as a Word, PDF, TXT, or Markdown file that other apps can open.</string>
+    <string name="brought_to_you">Brought to you by the Clear Team. Powered by Serenity.</string>
+    <string name="help">Help</string>
+    <string name="help_description">New to Clear Notes? Help explains the buttons and the basics in plain words.</string>
 
     <!-- Updates (Settings, bottom) -->
     <string name="current_version">Current version: %1$s</string>
+    <string name="whats_new">What\'s new: Clear Notes now picks up where you left off. A PDF opens on the page where you stopped reading, and a note opens with the cursor where you left it. You can turn each one off in Settings, under Other. Edit as note now reads every page of a PDF, however long it is, and writing in a very long note is smoother. Clear Notes stays free.</string>
     <string name="check_for_updates">Check for updates</string>
     <string name="checking_for_updates">Checking for updates...</string>
     <string name="up_to_date">You\'re up to date.</string>
     <string name="update_check_failed">Couldn\'t check for updates. Please try again later.</string>
     <string name="update_available">Update available</string>
-    <string name="update_available_message">Version %1$s is available.</string>
-    <string name="update_install">Install</string>
+    <string name="update_available_message">Version %1$s is available. Updates for the Play Store copy of Clear Notes arrive through the Play Store — check there for the new version.</string>
     <string name="update_details">Details</string>
     <string name="update_dismiss">Dismiss</string>
     <string name="whats_new_title">What\'s new in version %1$s</string>
     <string name="no_update_details">No details were provided for this update.</string>
-    <string name="downloading_update">Downloading...</string>
-    <string name="downloading_update_percent">Downloading... %1$d%%</string>
-    <string name="download_complete">Download complete.</string>
-    <string name="download_failed">Couldn\'t download the update. Please try again later.</string>
-    <string name="installer_open_failed">Download complete, but the installer could not be opened.</string>
-    <string name="install_permission_title">Permission needed to install</string>
-    <string name="install_permission_message">The update is downloaded, but Android has not given ClearNotes permission to install apps. Open Settings and turn on \"Allow from this source\", then come back and tap Check for updates again to install it.</string>
-    <string name="install_permission_open_settings">Open Settings</string>
-    <string name="install_permission_settings_failed">Couldn\'t open Settings. Installs from ClearNotes can be allowed under Android Settings, in Apps.</string>
-    <string name="not_now">Not now</string>
+
+    <!-- Support (About, at the bottom of Settings, after the about text) -->
+    <string name="donate_description">Clear Notes is free, with no ads and no subscriptions. If it helps you, you can support Starfly Clear Apps on GoFundMe and buy Winston a coffee.</string>
+    <string name="donate_button">Buy Winston a coffee</string>
+    <string name="donate_button_description">Buy Winston a coffee. Opens the Starfly Clear Apps GoFundMe page in your browser.</string>
+    <string name="donate_open_failed">Couldn\'t open the GoFundMe page. Please try again later.</string>
 
     <!-- Imported PDFs (read-only viewer) -->
     <string name="pdf_badge">PDF</string>
@@ -145,6 +156,14 @@
     <string name="pdf_opening">Opening PDF…</string>
     <string name="pdf_open_failed">Couldn\'t open this PDF. It may be damaged or password-protected.</string>
     <string name="pdf_read_text">Read text</string>
+    <string name="pdf_edit_as_note">Edit as note</string>
+    <string name="pdf_edit_created">Note created from PDF</string>
+    <string name="pdf_edit_created_partial">Note created from the first part of this PDF\'s text</string>
+    <string name="pdf_edit_no_text">This PDF has no text to edit</string>
+    <string name="notes_read_problem">Some of your notes could not be read. A backup copy of the original notes was saved on this phone.</string>
+    <string name="pdf_ocr_working">Reading the pages of this PDF…</string>
+    <string name="pdf_ocr_progress">Reading page %1$d of %2$d…</string>
+    <string name="pdf_ocr_cancelled">Reading stopped. No note was created.</string>
     <string name="pdf_text_title">PDF text</string>
     <string name="pdf_back_to_pages">Back to pages</string>
     <string name="pdf_extracting">Reading the text…</string>
@@ -174,6 +193,9 @@
     <string name="note_saved">Note saved</string>
     <string name="nothing_to_save">Nothing to save yet</string>
     <string name="note_deleted">Note deleted</string>
+    <string name="note_copied">Note copied</string>
+    <string name="note_copy_no_text">No text to copy</string>
+    <string name="note_copy_failed">Couldn\'t copy that note</string>
     <string name="note_imported">Note imported</string>
     <string name="note_exported">Note exported</string>
     <string name="import_failed">Import failed</string>

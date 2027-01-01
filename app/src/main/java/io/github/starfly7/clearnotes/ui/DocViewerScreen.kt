@@ -133,7 +133,7 @@ fun DocViewerScreen(
                             Text(
                                 text = stringResource(R.string.docx_truncated),
                                 style = MaterialTheme.typography.bodyMedium.copy(
-                                    fontSize = 15.sp
+                                    fontSize = 16.sp
                                 ),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
